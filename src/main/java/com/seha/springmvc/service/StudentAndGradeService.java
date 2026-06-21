@@ -7,6 +7,8 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 @Transactional
 public class StudentAndGradeService {
@@ -23,4 +25,15 @@ public class StudentAndGradeService {
     }
 
 
+    public boolean checkIfStudentIsNull(int id) {
+
+        Optional<CollegeStudent> student = studentDao.findById(id);
+
+        if (student.isPresent())
+        {
+            return true;
+        }
+
+        return false;
+    }
 }

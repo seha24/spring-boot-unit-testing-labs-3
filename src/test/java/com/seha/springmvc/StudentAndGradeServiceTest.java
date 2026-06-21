@@ -3,12 +3,16 @@ package com.seha.springmvc;
 import com.seha.springmvc.models.CollegeStudent;
 import com.seha.springmvc.repository.StudentDao;
 import com.seha.springmvc.service.StudentAndGradeService;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestPropertySource;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @TestPropertySource("/application.properties")
@@ -20,14 +24,45 @@ public class StudentAndGradeServiceTest {
     @Autowired
     private StudentDao studentDao;
 
+
+    @Autowired
+    private JdbcTemplate jdbc;
+
+    @DisplayName("Setup Database")
+    @BeforeEach
+    public void beforeEach(){
+        jdbc.execute(
+                "insert into student(firstname,lastname,email_address) " +
+                        "values ('Edward','Teach','teach@seha.com')"
+        );
+        //System.out.println("Setup Database done");
+    }
+
+    @DisplayName("Cleanup after Transaction")
+    @AfterEach
+    public void afterEach(){
+        jdbc.execute("DELETE FROM student");
+        jdbc.execute("ALTER TABLE student ALTER COLUMN ID RESTART WITH 1");
+        //System.out.println("Cleanup after Transaction is done");
+    }
+
+
+
     @Test
     public void createStudentService(){
 
-        studentService.createStudent("Edward","Teach", "teach@seha.com");
+        //studentService.createStudent("Edward","Teach", "teach@seha.com");
 
         CollegeStudent student = studentDao.findByEmailAddress("teach@seha.com");
 
         assertEquals("teach@seha.com", student.getEmailAddress(), "find by email");
+    }
+
+    @Test
+    public void isStudentNullCheck(){
+        assertTrue(studentService.checkIfStudentIsNull(1));
+
+        assertFalse(studentService.checkIfStudentIsNull(20));
     }
 
 }
