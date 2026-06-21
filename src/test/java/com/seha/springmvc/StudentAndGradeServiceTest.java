@@ -12,6 +12,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestPropertySource;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
@@ -21,12 +23,14 @@ public class StudentAndGradeServiceTest {
     @Autowired
     private StudentAndGradeService studentService;
 
+
     @Autowired
     private StudentDao studentDao;
 
 
     @Autowired
     private JdbcTemplate jdbc;
+
 
     @DisplayName("Setup Database")
     @BeforeEach
@@ -46,8 +50,6 @@ public class StudentAndGradeServiceTest {
         //System.out.println("Cleanup after Transaction is done");
     }
 
-
-
     @Test
     public void createStudentService(){
 
@@ -61,8 +63,21 @@ public class StudentAndGradeServiceTest {
     @Test
     public void isStudentNullCheck(){
         assertTrue(studentService.checkIfStudentIsNull(1));
-
         assertFalse(studentService.checkIfStudentIsNull(20));
     }
+
+    @Test
+    public void deleteStudentService(){
+        Optional<CollegeStudent> collegeStudent = studentDao.findById(1);
+        System.out.println(collegeStudent);
+
+        assertTrue(collegeStudent.isPresent(), "Return true");
+
+        studentService.deleteStudent(1);
+
+        collegeStudent = studentDao.findById(1);
+        assertFalse(collegeStudent.isPresent(), "Return false");
+    }
+
 
 }
