@@ -11,7 +11,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.jdbc.Sql;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -69,7 +72,7 @@ public class StudentAndGradeServiceTest {
     @Test
     public void deleteStudentService(){
         Optional<CollegeStudent> collegeStudent = studentDao.findById(1);
-        System.out.println(collegeStudent);
+        //System.out.println(collegeStudent);
 
         assertTrue(collegeStudent.isPresent(), "Return true");
 
@@ -79,5 +82,20 @@ public class StudentAndGradeServiceTest {
         assertFalse(collegeStudent.isPresent(), "Return false");
     }
 
+    @Sql("/insertData.sql")
+    @Test
+    public void getGradeBookService(){
+
+        //get all students from db
+        Iterable<CollegeStudent> collegeStudentIterable = studentService.getGradeBook();
+
+        List<CollegeStudent> collegeStudents = new ArrayList<>();
+
+        for (CollegeStudent collegeStudent : collegeStudentIterable){
+            collegeStudents.add(collegeStudent);
+        }
+
+        assertEquals(5, collegeStudents.size());
+    }
 
 }
