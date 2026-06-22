@@ -8,17 +8,21 @@ import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.ModelAndViewAssert;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.test.web.servlet.assertj.MockMvcTester;
+
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.web.servlet.ModelAndView;
 
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
 import static org.mockito.Mockito.when;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.Arrays;
@@ -30,6 +34,9 @@ import java.util.List;
 @SpringBootTest
 public class GradeBookControllerTest {
 
+    private static MockHttpServletRequest request;
+
+
     @Autowired
     private JdbcTemplate jdbc;
 
@@ -38,6 +45,16 @@ public class GradeBookControllerTest {
 
     @Mock
     private StudentAndGradeService studentAndGradeServiceMock;
+
+
+    @BeforeAll
+    public static void setup(){
+        request = new MockHttpServletRequest();
+        request.setParameter("firstname","Davy");
+        request.setParameter("lastname","Jones");
+        request.setParameter("emailAddress","jones@seha.com");
+    }
+
 
     @BeforeEach
     public void beforeEach(){
@@ -72,6 +89,7 @@ public class GradeBookControllerTest {
 
         MvcResult mvcResult = mockMvc.perform(
                 MockMvcRequestBuilders.get("/"))
+                .andExpect(status().isOk())
                 .andReturn();
 
         ModelAndView mav = mvcResult.getModelAndView();
@@ -79,6 +97,21 @@ public class GradeBookControllerTest {
         Assertions.assertNotNull(mav);
         ModelAndViewAssert.assertViewName(mav, "index");
     }
+
+    @Test
+    public void createStudentHttpRequest() throws Exception{
+
+        MvcResult mvcResult = mockMvc.perform(post("/")
+                .contentType(MediaType.APPLICATION_JSON)
+                .param("firstname", request.getParameterValues("firstname"))
+                .param("lastname", request.getParameterValues("lastname"))
+                .param("emailAddress", request.getParameterValues("emailAddress"))
+
+        ).andExpect(status().isOk()).andReturn();
+
+
+    }
+
 
 
 }
