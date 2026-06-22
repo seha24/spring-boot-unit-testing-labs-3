@@ -2,6 +2,7 @@ package com.seha.springmvc;
 
 import com.seha.springmvc.models.CollegeStudent;
 import com.seha.springmvc.models.GradebookCollegeStudent;
+import com.seha.springmvc.repository.StudentDao;
 import com.seha.springmvc.service.StudentAndGradeService;
 import org.junit.jupiter.api.*;
 import org.mockito.Mock;
@@ -20,6 +21,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.web.servlet.ModelAndView;
 
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.when;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -45,6 +47,9 @@ public class GradeBookControllerTest {
 
     @Mock
     private StudentAndGradeService studentAndGradeServiceMock;
+
+    @Autowired
+    StudentDao studentDao;
 
 
     @BeforeAll
@@ -103,15 +108,24 @@ public class GradeBookControllerTest {
 
         MvcResult mvcResult = mockMvc.perform(post("/")
                 .contentType(MediaType.APPLICATION_JSON)
-                .param("firstname", request.getParameterValues("firstname"))
-                .param("lastname", request.getParameterValues("lastname"))
-                .param("emailAddress", request.getParameterValues("emailAddress"))
+                .param("firstname", request.getParameter("firstname"))
+                .param("lastname", request.getParameter("lastname"))
+                .param("emailAddress", request.getParameter("emailAddress"))
 
-        ).andExpect(status().isOk()).andReturn();
+        )
+                .andExpect(status().isOk())
+                .andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        Assertions.assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "index");
 
 
+        CollegeStudent studentToVerify = studentDao.findByEmailAddress("jones@seha.com");
+
+        assertNotNull(studentToVerify , "student is not in db");
     }
-
 
 
 }
