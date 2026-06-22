@@ -20,8 +20,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.web.servlet.ModelAndView;
 
-import static org.junit.jupiter.api.Assertions.assertIterableEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -137,5 +136,24 @@ public class GradeBookControllerTest {
         assertNotNull(studentToVerify , "student is not in db");
     }
 
+
+    @Test
+    public void deleteStudentHttpRequest() throws Exception{
+
+        assertTrue(studentDao.findById(1).isPresent());
+
+        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders
+                        .get("/delete/student/{id}", 1))
+                        .andExpect(status().isOk())
+                        .andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "index");
+
+        assertFalse(studentDao.findById(1).isPresent());
+
+    }
 
 }
