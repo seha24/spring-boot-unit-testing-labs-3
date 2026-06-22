@@ -156,4 +156,20 @@ public class GradeBookControllerTest {
 
     }
 
+    @Test
+    public void deleteStudentHttpRequestForErrorPage() throws Exception{
+
+        MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders
+                .get("/delete/student/{id}", 10))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        ModelAndView mav = mvcResult.getModelAndView();
+
+        assertNotNull(mav);
+        ModelAndViewAssert.assertViewName(mav, "error");
+
+    }
+
+
 }

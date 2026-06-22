@@ -45,8 +45,15 @@ public class GradebookController {
 
 	@GetMapping("/delete/student/{id}")
 	public String deleteStudent(@PathVariable int id, Model model){
+
+		if(!studentService.checkIfStudentIsNull(id))
+		{
+			return "error";
+		}
+
+
 		studentService.deleteStudent(id);
-		
+
 		Iterable<CollegeStudent> collegeStudents = studentService.getGradeBook();
 		model.addAttribute("students", collegeStudents);
 
