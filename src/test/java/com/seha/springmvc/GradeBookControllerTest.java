@@ -106,6 +106,16 @@ public class GradeBookControllerTest {
     @Test
     public void createStudentHttpRequest() throws Exception{
 
+        CollegeStudent student1 = new CollegeStudent("Thomas",
+                "Tew","tew@seha.com");
+
+        List<CollegeStudent> collegeStudents = List.of(student1);
+
+        when(studentAndGradeServiceMock.getGradeBook()).thenReturn(collegeStudents);
+
+        assertIterableEquals(collegeStudents, studentAndGradeServiceMock.getGradeBook());
+
+
         MvcResult mvcResult = mockMvc.perform(post("/")
                 .contentType(MediaType.APPLICATION_JSON)
                 .param("firstname", request.getParameter("firstname"))

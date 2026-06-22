@@ -36,6 +36,10 @@ public class GradebookController {
 				student.getLastname(),
 				student.getEmailAddress());
 
+		Iterable<CollegeStudent> collegeStudents = studentService.getGradeBook();
+		model.addAttribute("students", collegeStudents);
+
+
 		return "index";
 	}
 
