@@ -71,7 +71,7 @@ public class StudentAndGradeService {
         }
     }
 
-    
+
     public Iterable<CollegeStudent> getGradeBook() {
         return studentDao.findAll();
     }

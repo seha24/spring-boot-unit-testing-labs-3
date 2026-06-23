@@ -59,13 +59,26 @@ public class StudentAndGradeServiceTest {
                         "values ('Edward','Teach','teach@seha.com')"
         );
         //System.out.println("Setup Database done");
+
+
+        jdbc.execute("insert into math_grade(student_id,grade) values (1,15.00)");
+        jdbc.execute("insert into science_grade(student_id,grade) values (1,16.00)");
+        jdbc.execute("insert into history_grade(student_id,grade) values (1,17.00)");
     }
 
     @DisplayName("Cleanup after Transaction")
     @AfterEach
     public void afterEach(){
         jdbc.execute("DELETE FROM student");
+        jdbc.execute("DELETE FROM math_grade");
+        jdbc.execute("DELETE FROM science_grade");
+        jdbc.execute("DELETE FROM history_grade");
+
         jdbc.execute("ALTER TABLE student ALTER COLUMN ID RESTART WITH 1");
+        jdbc.execute("ALTER TABLE math_grade ALTER COLUMN ID RESTART WITH 1");
+        jdbc.execute("ALTER TABLE science_grade ALTER COLUMN ID RESTART WITH 1");
+        jdbc.execute("ALTER TABLE history_grade ALTER COLUMN ID RESTART WITH 1");
+
         //System.out.println("Cleanup after Transaction is done");
     }
 
@@ -134,5 +147,18 @@ public class StudentAndGradeServiceTest {
     assertTrue(historyGrades.iterator().hasNext(), "student has history grades");
 
     }
+
+
+    @Test
+    public void createGradeServiceReturnFalse() {
+        assertFalse(studentService.createGrade(40,1,"math"));
+        assertFalse(studentService.createGrade(-5,1,"math"));
+        assertFalse(studentService.createGrade(15,2,"math"));
+        assertFalse(studentService.createGrade(15,1,"Music"));
+
+    }
+
+
+
 
 }
