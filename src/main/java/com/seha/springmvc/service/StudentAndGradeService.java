@@ -11,6 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -42,6 +45,10 @@ public class StudentAndGradeService {
     @Autowired
     @Qualifier("historyGrades")
     private HistoryGrade historyGrade;
+
+
+    @Autowired
+    private StudentGrades studentGrades;
 
 
     public void createStudent(String firstName, String lastName, String emailAddress){
@@ -172,7 +179,35 @@ public class StudentAndGradeService {
 
     public GradebookCollegeStudent studentInformation(int id) {
 
+        Optional<CollegeStudent> student = studentDao.findById(id);
 
-        return null;
+        if (student.isEmpty()){
+            return null;
+        }
+
+        Iterable<MathGrade> mathGrades = mathGradesDao.findGradeByStudentId(id);
+        Iterable<ScienceGrade> scienceGrades = scienceGradesDao.findGradeByStudentId(id);
+        Iterable<HistoryGrade> historyGrades = historyGradesDao.findGradeByStudentId(id);
+
+        List<Grade> mathGradeList = new ArrayList<>();
+        mathGrades.forEach(mathGradeList::add);
+
+        List<Grade> scienceGradeList = new ArrayList<>();
+        scienceGrades.forEach(scienceGradeList::add);
+
+        List<Grade> historyGradeList = new ArrayList<>();
+        historyGrades.forEach(historyGradeList::add);
+
+        studentGrades.setMathGradeResults(mathGradeList);
+        studentGrades.setScienceGradeResults(scienceGradeList);
+        studentGrades.setHistoryGradeResults(historyGradeList);
+
+        return new GradebookCollegeStudent(
+                student.get().getId(),
+                student.get().getFirstname(),
+                student.get().getLastname(),
+                student.get().getEmailAddress(),
+                studentGrades
+        );
     }
 }

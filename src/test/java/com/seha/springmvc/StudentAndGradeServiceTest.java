@@ -220,4 +220,14 @@ public class StudentAndGradeServiceTest {
 
     }
 
+    @Test
+    public void studentInformationServiceReturnNull(){
+
+        GradebookCollegeStudent gradebookCollegeStudent = studentService.studentInformation(0);
+
+        assertNull(gradebookCollegeStudent);
+
+    }
+
+
 }
