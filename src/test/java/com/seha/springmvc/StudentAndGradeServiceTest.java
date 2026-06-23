@@ -1,9 +1,6 @@
 package com.seha.springmvc;
 
-import com.seha.springmvc.models.CollegeStudent;
-import com.seha.springmvc.models.HistoryGrade;
-import com.seha.springmvc.models.MathGrade;
-import com.seha.springmvc.models.ScienceGrade;
+import com.seha.springmvc.models.*;
 import com.seha.springmvc.repository.HistoryGradesDao;
 import com.seha.springmvc.repository.MathGradesDao;
 import com.seha.springmvc.repository.ScienceGradesDao;
@@ -205,5 +202,22 @@ public class StudentAndGradeServiceTest {
 
     }
 
+    @Test
+    public void studentInformation(){
+
+        GradebookCollegeStudent gradebookCollegeStudent = studentService.studentInformation(1);
+
+        assertNotNull(gradebookCollegeStudent, "should not be null");
+        assertEquals(1, gradebookCollegeStudent.getId());
+        assertEquals("Edward", gradebookCollegeStudent.getFirstname());
+        assertEquals("Teach", gradebookCollegeStudent.getLastname());
+        assertEquals("teach@seha.com", gradebookCollegeStudent.getEmailAddress());
+
+        //assertTrue(gradebookCollegeStudent.getStudentGrades().getMathGradeResults().size() == 1);
+        assertEquals(1, gradebookCollegeStudent.getStudentGrades().getMathGradeResults().size());
+        assertEquals(1, gradebookCollegeStudent.getStudentGrades().getScienceGradeResults().size());
+        assertEquals(1, gradebookCollegeStudent.getStudentGrades().getHistoryGradeResults().size());
+
+    }
 
 }
