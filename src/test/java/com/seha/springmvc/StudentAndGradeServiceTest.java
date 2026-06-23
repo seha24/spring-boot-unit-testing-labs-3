@@ -104,12 +104,26 @@ public class StudentAndGradeServiceTest {
         Optional<CollegeStudent> collegeStudent = studentDao.findById(1);
         //System.out.println(collegeStudent);
 
+        Optional<MathGrade> deletedMathGrade = mathGradesDao.findById(1);
+        Optional<ScienceGrade> deletedScienceGrade = scienceGradesDao.findById(1);
+        Optional<HistoryGrade> deletedHistoryGrade = historyGradesDao.findById(1);
+
         assertTrue(collegeStudent.isPresent(), "Return true");
+        assertTrue(deletedMathGrade.isPresent(), "Return true");
+        assertTrue(deletedScienceGrade.isPresent(), "Return true");
+        assertTrue(deletedHistoryGrade.isPresent(), "Return true");
 
         studentService.deleteStudent(1);
 
         collegeStudent = studentDao.findById(1);
+        deletedMathGrade = mathGradesDao.findById(1);
+        deletedScienceGrade = scienceGradesDao.findById(1);
+        deletedHistoryGrade = historyGradesDao.findById(1);
+
         assertFalse(collegeStudent.isPresent(), "Return false");
+        assertFalse(deletedMathGrade.isPresent(), "Return false");
+        assertFalse(deletedScienceGrade.isPresent(), "Return false");
+        assertFalse(deletedHistoryGrade.isPresent(), "Return false");
     }
 
     @Sql("/insertData.sql")

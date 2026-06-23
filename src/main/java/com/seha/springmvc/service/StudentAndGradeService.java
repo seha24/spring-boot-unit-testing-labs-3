@@ -68,7 +68,14 @@ public class StudentAndGradeService {
         if (checkIfStudentIsNull(id))
         {
             studentDao.deleteById(id);
+
+            mathGradesDao.deleteByStudentId(id);
+            scienceGradesDao.deleteByStudentId(id);
+            historyGradesDao.deleteByStudentId(id);
         }
+
+
+
     }
 
 
