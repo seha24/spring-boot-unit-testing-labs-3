@@ -137,6 +137,29 @@ public class StudentAndGradeService {
             mathGradesDao.deleteById(gradeId);
         }
 
+        if (gradeType.equals("science")){
+            Optional<ScienceGrade> scienceGrade = scienceGradesDao.findById(gradeId);
+
+            if (scienceGrade.isEmpty()){
+                return studentId;   //0
+            }
+
+            studentId = scienceGrade.get().getId();
+            scienceGradesDao.deleteById(gradeId);
+        }
+
+        if (gradeType.equals("history")){
+            Optional<HistoryGrade> historyGrade = historyGradesDao.findById(gradeId);
+
+            if (historyGrade.isEmpty()){
+                return studentId;   //0
+            }
+
+            studentId = historyGrade.get().getId();
+            historyGradesDao.deleteById(gradeId);
+        }
+
+
         return studentId;
     }
 }

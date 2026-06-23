@@ -165,18 +165,31 @@ public class StudentAndGradeServiceTest {
 
     }
 
-
     @Test
     public void deleteGradeService(){
 
         assertEquals(1, studentService.deleteGrade(1,"math"),
                 "return studentId \"1\" after deletion");
 
+        assertEquals(1, studentService.deleteGrade(1,"science"),
+                "return studentId \"1\" after deletion");
+
+        assertEquals(1, studentService.deleteGrade(1,"history"),
+                "return studentId \"1\" after deletion");
+
     }
 
+    @Test
+    public void deleteGradeServiceReturnStudentIdOfZero(){
 
+        assertEquals(0, studentService.deleteGrade(0,"math"),
+                "return studentId \"0\", gradeId should be different than 0");
 
+        assertEquals(0, studentService.deleteGrade(1,"Music"),
+                "return studentId \"0\", gradeType should be one these three: " +
+                        "math,science,history");
 
+    }
 
 
 }
