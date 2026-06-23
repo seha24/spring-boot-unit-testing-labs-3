@@ -1,6 +1,12 @@
 package com.seha.springmvc;
 
 import com.seha.springmvc.models.CollegeStudent;
+import com.seha.springmvc.models.HistoryGrade;
+import com.seha.springmvc.models.MathGrade;
+import com.seha.springmvc.models.ScienceGrade;
+import com.seha.springmvc.repository.HistoryGradesDao;
+import com.seha.springmvc.repository.MathGradesDao;
+import com.seha.springmvc.repository.ScienceGradesDao;
 import com.seha.springmvc.repository.StudentDao;
 import com.seha.springmvc.service.StudentAndGradeService;
 import org.junit.jupiter.api.AfterEach;
@@ -30,6 +36,16 @@ public class StudentAndGradeServiceTest {
     @Autowired
     private StudentDao studentDao;
 
+
+    @Autowired
+    private MathGradesDao mathGradesDao;
+
+    @Autowired
+    private ScienceGradesDao scienceGradesDao;
+
+
+    @Autowired
+    private HistoryGradesDao historyGradesDao;
 
     @Autowired
     private JdbcTemplate jdbc;
@@ -96,6 +112,27 @@ public class StudentAndGradeServiceTest {
         }
 
         assertEquals(5, collegeStudents.size());
+    }
+
+
+    @Test
+    public void createGradeService(){
+
+    //Create the grades
+    assertTrue(studentService.createGrade(16.50,1,"math"));
+    assertTrue(studentService.createGrade(17.50,1,"science"));
+    assertTrue(studentService.createGrade(18.50,1,"history"));
+
+    //Get all grades with studentId
+    Iterable<MathGrade> mathGrades = mathGradesDao.findGradeByStudentId(1);
+    Iterable<ScienceGrade> scienceGrades = scienceGradesDao.findGradeByStudentId(1);
+    Iterable<HistoryGrade> historyGrades = historyGradesDao.findGradeByStudentId(1);
+
+    //Verify there is grades
+    assertTrue(mathGrades.iterator().hasNext(), "student has math grades");
+    assertTrue(scienceGrades.iterator().hasNext(), "student has science grades");
+    assertTrue(historyGrades.iterator().hasNext(), "student has history grades");
+
     }
 
 }

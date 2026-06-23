@@ -1,10 +1,14 @@
 package com.seha.springmvc.service;
 
 
-import com.seha.springmvc.models.CollegeStudent;
+import com.seha.springmvc.models.*;
+import com.seha.springmvc.repository.HistoryGradesDao;
+import com.seha.springmvc.repository.MathGradesDao;
+import com.seha.springmvc.repository.ScienceGradesDao;
 import com.seha.springmvc.repository.StudentDao;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -16,6 +20,30 @@ public class StudentAndGradeService {
     @Autowired
     private StudentDao studentDao;
 
+
+    @Autowired
+    MathGradesDao mathGradesDao;
+
+    @Autowired
+    ScienceGradesDao scienceGradesDao;
+
+    @Autowired
+    HistoryGradesDao historyGradesDao;
+
+
+    @Autowired
+    @Qualifier("mathGrades")
+    private MathGrade mathGrade;
+
+    @Autowired
+    @Qualifier("scienceGrades")
+    private ScienceGrade scienceGrade;
+
+    @Autowired
+    @Qualifier("historyGrades")
+    private HistoryGrade historyGrade;
+
+
     public void createStudent(String firstName, String lastName, String emailAddress){
 
         CollegeStudent student = new CollegeStudent(firstName,lastName,emailAddress);
@@ -23,7 +51,6 @@ public class StudentAndGradeService {
 
         studentDao.save(student);
     }
-
 
     public boolean checkIfStudentIsNull(int id) {
 
@@ -44,7 +71,55 @@ public class StudentAndGradeService {
         }
     }
 
+    
     public Iterable<CollegeStudent> getGradeBook() {
         return studentDao.findAll();
     }
+
+
+    public boolean createGrade(double grade, int studentId, String gradeType) {
+
+        if (!checkIfStudentIsNull(studentId)) {
+            return false;
+        }
+
+        if ((grade >= 0) && (grade <= 20)){
+            if (gradeType.equals("math")){
+
+                mathGrade.setId(0);
+                mathGrade.setGrade(grade);
+                mathGrade.setStudentId(studentId);
+
+                mathGradesDao.save(mathGrade);
+
+                return true;
+            }
+
+            if (gradeType.equals("science")){
+
+                scienceGrade.setId(0);
+                scienceGrade.setGrade(grade);
+                scienceGrade.setStudentId(studentId);
+
+                scienceGradesDao.save(scienceGrade);
+
+                return true;
+            }
+
+            if (gradeType.equals("history")){
+
+                historyGrade.setId(0);
+                historyGrade.setGrade(grade);
+                historyGrade.setStudentId(studentId);
+
+                historyGradesDao.save(historyGrade);
+
+                return true;
+            }
+
+        }
+
+        return false;
+    }
+
 }
