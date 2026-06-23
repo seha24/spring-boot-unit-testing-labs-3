@@ -20,6 +20,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.jdbc.Sql;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -131,20 +132,26 @@ public class StudentAndGradeServiceTest {
     @Test
     public void createGradeService(){
 
-    //Create the grades
-    assertTrue(studentService.createGrade(16.50,1,"math"));
-    assertTrue(studentService.createGrade(17.50,1,"science"));
-    assertTrue(studentService.createGrade(18.50,1,"history"));
+        //Create the grades
+        assertTrue(studentService.createGrade(16.50,1,"math"));
+        assertTrue(studentService.createGrade(17.50,1,"science"));
+        assertTrue(studentService.createGrade(18.50,1,"history"));
 
-    //Get all grades with studentId
-    Iterable<MathGrade> mathGrades = mathGradesDao.findGradeByStudentId(1);
-    Iterable<ScienceGrade> scienceGrades = scienceGradesDao.findGradeByStudentId(1);
-    Iterable<HistoryGrade> historyGrades = historyGradesDao.findGradeByStudentId(1);
+        //Get all grades with studentId
+        Iterable<MathGrade> mathGrades = mathGradesDao.findGradeByStudentId(1);
+        Iterable<ScienceGrade> scienceGrades = scienceGradesDao.findGradeByStudentId(1);
+        Iterable<HistoryGrade> historyGrades = historyGradesDao.findGradeByStudentId(1);
 
-    //Verify there is grades
-    assertTrue(mathGrades.iterator().hasNext(), "student has math grades");
-    assertTrue(scienceGrades.iterator().hasNext(), "student has science grades");
-    assertTrue(historyGrades.iterator().hasNext(), "student has history grades");
+        //Verify there is grades
+        //assertTrue(mathGrades.iterator().hasNext(), "student has math grades");
+        //assertTrue(((Collection<MathGrade>) mathGrades).size() == 2, "student has math grades");
+        assertEquals(2, ((Collection<MathGrade>) mathGrades).size(), "student has math grades");
+
+        //assertTrue(((Collection<ScienceGrade>) scienceGrades).size() == 2, "student has science grades");
+        assertEquals(2, ((Collection<ScienceGrade>) scienceGrades).size(), "student has science grades");
+
+        //assertTrue(((Collection<HistoryGrade>) historyGrades).size() == 2, "student has history grades");
+        assertEquals(2, ((Collection<HistoryGrade>) historyGrades).size(), "student has history grades");
 
     }
 
@@ -157,6 +164,17 @@ public class StudentAndGradeServiceTest {
         assertFalse(studentService.createGrade(15,1,"Music"));
 
     }
+
+
+    @Test
+    public void deleteGradeService(){
+
+        assertEquals(1, studentService.deleteGrade(1,"math"),
+                "return studentId \"1\" after deletion");
+
+    }
+
+
 
 
 

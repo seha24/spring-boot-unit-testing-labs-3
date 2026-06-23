@@ -122,4 +122,21 @@ public class StudentAndGradeService {
         return false;
     }
 
+    public int deleteGrade(int gradeId, String gradeType) {
+
+        int studentId = 0;
+
+        if (gradeType.equals("math")){
+            Optional<MathGrade> mathGrade = mathGradesDao.findById(gradeId);
+
+            if (mathGrade.isEmpty()){
+                return studentId;   //0
+            }
+
+            studentId = mathGrade.get().getId();
+            mathGradesDao.deleteById(gradeId);
+        }
+
+        return studentId;
+    }
 }
